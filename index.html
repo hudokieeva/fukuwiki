@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="light" data-width="standard" data-text="standard">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QwertyWiki — Main Page</title>
+  <link rel="icon" href="assets/qw.svg">
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <button class="icon-button" aria-label="Open menu" id="openMenu">☰</button>
+      <a class="brand" href="./">
+        <img src="assets/qw.svg" alt="" width="36" height="36" />
+        <span class="brand-title">QwertyWiki</span>
+        <span class="brand-sub">the free encyclopedia</span>
+      </a>
+
+      <form class="search" role="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search QwertyWiki" aria-label="Search QwertyWiki">
+        <button type="submit">Search</button>
+      </form>
+
+      <nav class="user-actions" aria-label="User actions">
+        <a href="#" class="link">Donate</a>
+        <a href="#" class="link">Create account</a>
+        <a href="#" class="link">Log in</a>
+        <button id="openPrefs" class="icon-button" aria-expanded="false" aria-controls="prefsPanel">⋯</button>
+      </nav>
+    </div>
+
+    <div class="page-tabs" role="navigation" aria-label="Page tabs">
+      <div class="tabs-left">
+        <a class="tab active" href="#">Read</a>
+        <a class="tab" href="#" data-action="view-source">View source</a>
+        <a class="tab" href="#" data-action="history">View history</a>
+      </div>
+      <div class="tabs-right">
+        <span class="tools">Tools ▾</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="content">
+    <div class="mw">
+      <h1 class="mp-title">Welcome to <span class="linkish">QwertyWiki</span>,</h1>
+      <p class="mp-sub">the free encyclopedia that anyone can edit.<br>
+        <span id="stats">0 active editors · 0 articles</span>
+      </p>
+
+      <div class="mp-grid">
+        <!-- Featured article -->
+        <section class="mp-box mp-featured" aria-labelledby="featured-heading">
+          <h2 id="featured-heading" class="mp-h2 green">From today's featured article</h2>
+          <div class="mp-featured-inner">
+            <img class="thumb" src="assets/featured.jpg" alt="Featured item placeholder">
+            <div>
+              <p><b>Rose Example</b> (1846–1918) was an example entry used to demonstrate
+              the look-and-feel of the QwertyWiki main page. Replace this with your own
+              content. The design uses accessible colors and semantic HTML.</p>
+              <p class="small"><a href="#">(Full article…)</a></p>
+              <p class="small muted">
+                Recently featured:
+                <a href="#">Proceratosaurus</a> · <a href="#">Maltese nationality law</a> · <a href="#">Battle of Preston (1648)</a><br>
+                <a href="#">Archive</a> · <a href="#">By email</a> · <a href="#">More featured articles</a> · <a href="#">About</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- In the news -->
+        <section class="mp-box" aria-labelledby="news-heading">
+          <h2 id="news-heading" class="mp-h2 blue">In the news</h2>
+          <div class="mp-news">
+            <ul id="newsList">
+              <li>Item one with a <a href="#">link</a> and some text.</li>
+              <li>Another news item appears here with dates and names.</li>
+              <li>Short headline about a <a href="#">fictional event</a>.</li>
+              <li>More news that you can replace.</li>
+            </ul>
+            <figure class="mp-news-fig">
+              <img src="assets/news.jpg" alt="News image placeholder">
+              <figcaption>Caption for the news image.</figcaption>
+            </figure>
+          </div>
+          <p class="small muted">
+            Ongoing: <a href="#">Example conflict</a> · <a href="#">Another topic</a><br>
+            Recent deaths: <a href="#">Person A</a> · <a href="#">Person B</a>
+          </p>
+          <p class="small"><a href="#">Nominate an article</a></p>
+        </section>
+
+        <!-- Did you know -->
+        <section class="mp-box" aria-labelledby="dyk-heading">
+          <h2 id="dyk-heading" class="mp-h2 green-2">Did you know …</h2>
+          <ul id="dykList" class="spaced">
+            <li>… that this main page template supports a working search that filters the lists?</li>
+            <li>… that the appearance panel can switch <em>light/dark</em>, width, and text size?</li>
+            <li>… that settings persist with <code>localStorage</code>?</li>
+          </ul>
+        </section>
+
+        <!-- On this day -->
+        <section class="mp-box" aria-labelledby="otd-heading">
+          <h2 id="otd-heading" class="mp-h2 blue-2">On this day</h2>
+          <h3 class="small muted" id="todayHeading">Today</h3>
+          <div class="otd-wrap">
+            <ul id="otdList">
+              <li>1710 — Example historical event in a fictional region.</li>
+              <li>1895 — Another notable moment to replace later.</li>
+              <li>1999 — A milestone in technology.</li>
+            </ul>
+            <img class="otd-img" src="assets/otd.jpg" alt="On this day image placeholder">
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Appearance panel -->
+  <aside id="prefsPanel" class="prefs" aria-label="Appearance" hidden>
+    <div class="prefs-inner">
+      <div class="prefs-head">
+        <h2>Appearance</h2>
+        <button id="closePrefs" class="icon-button" aria-label="Close">✕</button>
+      </div>
+      <div class="prefs-group">
+        <div class="prefs-title">Text</div>
+        <label><input type="radio" name="textSize" value="small"> Small</label>
+        <label><input type="radio" name="textSize" value="standard" checked> Standard</label>
+        <label><input type="radio" name="textSize" value="large"> Large</label>
+      </div>
+      <div class="prefs-group">
+        <div class="prefs-title">Width</div>
+        <label><input type="radio" name="width" value="standard" checked> Standard</label>
+        <label><input type="radio" name="width" value="wide"> Wide</label>
+      </div>
+      <div class="prefs-group">
+        <div class="prefs-title">Color</div>
+        <label><input type="radio" name="scheme" value="auto"> Automatic</label>
+        <label><input type="radio" name="scheme" value="light" checked> Light</label>
+        <label><input type="radio" name="scheme" value="dark"> Dark</label>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="mw small muted">
+      QwertyWiki is a demo project inspired by the layout of Wikipedia. It is not affiliated with the Wikimedia Foundation.
+    </div>
+  </footer>
+</body>
+</html>
